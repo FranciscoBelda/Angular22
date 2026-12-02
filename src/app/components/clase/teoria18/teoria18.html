@@ -1,0 +1,51 @@
+<!-- ANTIGUAMENTE en Angular ...
+<input type="text" [(ngModel)]="nombre">
+
+
+<form [formGroup]="formPersona">
+  <input type="text" formControlName="nombre">
+  <input type="number" formControlName="edad">
+</form>-->
+
+<!-- Ahora en Angular ... -->
+
+<form (submit)="onSubmit($event)">
+  <div class="mb-3">
+    <label for="emailInput" class="form-label">Email</label>
+    <input type="email"
+           id="emailInput"
+           [formField]="loginForm.email"
+           placeholder="nombre@ejemplo.com"
+           class="form-control">
+
+    @if ((loginForm.email().touched() || loginForm.email().dirty()) && !loginForm.email().valid()){
+      <div class="text-danger mt-1 small">
+        Por favor, introduce un email válido
+      </div>
+    }
+  </div>
+  <div class="mb-3">
+    <label for="passwordInput" class="form-label">Password</label>
+    <input type="password"
+           id="passwordInput"
+           [formField]="loginForm.password"
+           class="form-control">
+
+    @if ((loginForm.password().touched() || loginForm.password().dirty()) && !loginForm.password().valid()){
+      <div class="text-danger mt-1 small">
+        Por favor, introduce un password válido
+      </div>
+    }
+  </div>
+
+  <button class="btn btn-primary" type="submit">Submit</button>
+
+</form>
+
+@if (submitted()) {
+  <div class="border rounded-1 bg-light p-2 mt-3">
+    <h3>Credenciales: </h3>
+    <p>Email: <span class="text-muted">{{loginModel().email}}</span> |
+    Password: <span class="text-muted">{{loginModel().password}}</span> | </p>
+  </div>
+}

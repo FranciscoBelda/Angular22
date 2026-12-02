@@ -1,0 +1,34 @@
+<form>
+  <div class="mb-3">
+    <label for="username" class="form-label">Username</label>
+    <input type="text"
+           id="username"
+           [class.is-invalid]="profileForm.username().touched() && profileForm.username().invalid()"
+           [class.is-valid]="profileForm.username().touched() && profileForm.username().valid()"
+           [formField]="profileForm.username"
+           class="form-control">
+    @if (profileForm.username().touched() && profileForm.username().invalid()){
+      <div class="text-danger small mt-1">
+        @for (error of profileForm.username().errors(); track error){
+          <p>{{error.message}}</p>
+        }
+      </div>
+    }
+  </div>
+  <div class="mb-3">
+    <label for="userEmail" class="form-label">Email</label>
+    <input type="email"
+           id="userEmail"
+           [class.is-invalid]="profileForm.userEmail().touched() && profileForm.userEmail().invalid()"
+           [class.is-valid]="profileForm.userEmail().touched() && profileForm.userEmail().valid()"
+           [formField]="profileForm.userEmail"
+           class="form-control">
+    @if (profileForm.userEmail().touched() && profileForm.userEmail().invalid()){
+      <div class="text-danger small mt-1">
+        @for (error of profileForm.userEmail().errors(); track error){
+          <p>{{error.message}}</p>
+        }
+      </div>
+    }
+  </div>
+</form>

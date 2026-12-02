@@ -34,6 +34,20 @@
         <div class="col my-2">
           <app-product-card-component (viewDetails)="onProductDetails($event)"
                                       (addToCart)="reduceStock($event)" [product]="item"/>
+          @defer (on timer(2s); prefetch on idle){
+            <div class="mt-2">
+              <app-product-detail-component [productId]="item.id" />
+            </div>
+          } @placeholder {
+            <button #triggerBtn class="btn btn-outline-info btn-sm w-100 mt-2">
+              Pasa el ratón para vista rápida
+            </button>
+          } @loading (minimum 300ms){
+            <div class="p-2 text-center text-muted fs-7">
+              <span class="spinner-border spinner-border-sm me-1"></span>
+              Descargando vista previa
+            </div>
+          }
         </div>
       } @empty {
         <div class="col-12">

@@ -1,0 +1,61 @@
+<div class="card shadow-sm border-0 bg-light p-4 my-4">
+  <div class="card-body">
+    <h3 class="card-title fw-bold text-dark mb-2">Subscríbete a nuestras ofertas !!! 💌</h3>
+    <p class="text-muted mb-4">
+      Recibe cupones de descuento exclusivos directamente en tu bandeja de entrada.
+    </p>
+
+    @if (isSubmitted()){
+      <ngb-alert type="success" (closed)="resetAlert()" class="mb-4">
+        ¡Gracias por subscribirte! Hemos enviado una confirmación a <strong>{{subscribedEmail()}}</strong>.
+      </ngb-alert>
+    }
+
+    <form (submit)="$event.preventDefault(); handleSubscribe()">
+      <div class="row g-3">
+        <div class="col-md-7">
+          <label for="newsletterEmail" class="form-label fw-semibold">Email</label>
+          <input type="email"
+                 id="newsletterEmail"
+                 [class.is-invalid]="(newsletterForm.email().touched()) && !isEmailValid()"
+                 [class.is-valid]="newsletterForm.email().touched() && isEmailValid()"
+                 [formField]="newsletterForm.email"
+                 placeholder="nombre@correo.com"
+                 class="form-control form-control-lg">
+          @if (newsletterForm.email().touched() && !isEmailValid()){
+            <div class="invalid-feedback">
+              Introduce un formato de email válido
+            </div>
+          }
+        </div>
+        <div class="col-md-5">
+          <label for="promoCode" class="form-label fw-semibold">Código de invitación (Opcional)</label>
+          <div class="input-group">
+            <input type="text"
+                   id="promoCode"
+                   [formField]="newsletterForm.promoCode"
+                   placeholder="EJ: BIENVENIDO26"
+                   class="form-control form-control-lg text-uppercase">
+            <button type="submit"
+                    [disabled]="!isEmailValid()"
+                    class="btn btn-primary px-4">Unirme</button>
+          </div>
+
+          <div class="mt-4 pt-3 border-top text-muted small">
+            <span class="me-3">
+              <strong>Valor email: </strong>"{{newsletterForm.email().value()}}"
+            </span>
+            <span class="me-3">
+              <strong>Touched: </strong>"{{newsletterForm.email().touched()}}"
+            </span>
+            <span class="me-3">
+              <strong>Válido: </strong>"{{isEmailValid()}}"
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </form>
+
+  </div>
+</div>

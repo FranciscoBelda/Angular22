@@ -1,4 +1,4 @@
-import {Component, computed, inject, signal} from '@angular/core';
+import {Component, computed, inject, input, signal} from '@angular/core';
 import {rxResource} from '@angular/core/rxjs-interop';
 import {ProductService} from '../../../services/product-service';
 import {CurrencyPipe} from '@angular/common';
@@ -12,7 +12,7 @@ import {CurrencyPipe} from '@angular/common';
   templateUrl: './product-detail-component.html',
 })
 export class ProductDetailComponent {
-  productId = signal(1);
+  productId = input.required<number>();
   private readonly productService: ProductService = inject(ProductService);
   /*product =
     toSignal(this.productService.getProductById(this.productId()),{initialValue: undefined});*/
@@ -28,7 +28,7 @@ export class ProductDetailComponent {
   });
 
   testError(){
-    this.productId.set(999);
+    //this.productId.set(999);
   }
 
 

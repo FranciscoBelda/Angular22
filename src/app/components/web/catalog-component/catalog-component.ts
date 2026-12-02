@@ -1,4 +1,4 @@
-import {Component, computed, inject, signal} from '@angular/core';
+import {Component, computed, ElementRef, inject, signal, viewChild} from '@angular/core';
 import {Product} from '../../../common/interfaces/interfaces';
 import {PRODUCTS_MOCK} from '../../../common/mocks/products.mock';
 import {ProductCardComponent} from '../product-card-component/product-card-component';
@@ -8,12 +8,14 @@ import {CartService} from '../../../services/cart-service';
 import {CartItem} from '../../../common/interfaces/cart-item';
 import {ProductService} from '../../../services/product-service';
 import {toSignal} from '@angular/core/rxjs-interop';
+import {ProductDetailComponent} from '../product-detail-component/product-detail-component';
 
 @Component({
   imports: [
     ProductCardComponent,
     CurrencyPipe,
-    ProductFilterComponent
+    ProductFilterComponent,
+    ProductDetailComponent
   ],
   selector: 'app-catalog-component',
   styleUrl: './catalog-component.scss',
